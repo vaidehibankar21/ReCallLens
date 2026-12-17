@@ -1,0 +1,12 @@
+[
+  {"query": "I have a stroller from 2010", "expected_verdict": "Needs Info"},
+  {"query": "Fisher-Price Rock 'n Play sleeper", "expected_verdict": "Affected"},
+  {"query": "My phone charger is working perfectly fine", "expected_verdict": "Not Affected"},
+  {"query": "I have a Graco stroller from 2022", "expected_verdict": "Not Affected"},
+  {"query": "I bought a hoverboard last year", "expected_verdict": "Affected"},
+  {"query": "help", "expected_verdict": "Needs Info"},
+  {"query": "Fisher Price Rock and Play", "expected_verdict": "Affected"},
+  {"query": "Peloton Tread+ model TR01", "expected_verdict": "Affected"},
+  {"query": "Peloton Tread+ treadmill", "expected_verdict": "Affected"},
+  {"query": "Graco Aspen stroller", "expected_verdict": "Needs Info"}
+]
