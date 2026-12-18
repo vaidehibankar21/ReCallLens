@@ -1,4 +1,5 @@
 """LangGraph agent: parse -> retrieve -> grade -> judge (with retry loop)."""
+
 import json
 from typing import Literal
 
@@ -62,7 +63,6 @@ async def _ainvoke_structured(prompt_or_messages, schema, max_retries: int = 3):
             last_error = e
             print(f"[retry {attempt + 1}/{max_retries}] structured output failed: {e}")
     raise last_error  # type: ignore[misc]
-
 
 
 async def parse_product_info(state: AgentState) -> dict:
@@ -235,7 +235,7 @@ Rules:
     final_reply = (
         f"**Verdict:** {result.verdict}\n\n"
         f"**Explanation:** {result.explanation}\n\n"
-        f"**Official Evidence:** \"{result.evidence}\""
+        f'**Official Evidence:** "{result.evidence}"'
     )
 
     return {
@@ -243,7 +243,6 @@ Rules:
         "evidence": result.evidence,
         "messages": [AIMessage(content=final_reply)],
     }
-
 
 
 # Graph builder

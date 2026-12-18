@@ -1,3 +1,4 @@
+$ci = @'
 name: CI
 
 on:
@@ -8,6 +9,12 @@ on:
 jobs:
   quality:
     runs-on: ubuntu-latest
+
+    env:
+      UV_PYTHON_PREFERENCE: managed
+      UV_PYTHON_DOWNLOADS: automatic
+      GOOGLE_API_KEY: dummy-key-for-ci
+
     steps:
       - uses: actions/checkout@v4
 
@@ -16,13 +23,14 @@ jobs:
         with:
           enable-cache: true
 
-      - name: Set up Python
-        run: uv python install 3.12
+      - name: Install Python 3.14
+        run: uv python install 3.14
+
+      - name: Pin Python for CI
+        run: uv python pin 3.14
 
       - name: Install dependencies
         run: uv sync --frozen
-        env:
-          GOOGLE_API_KEY: dummy-key-for-ci
 
       - name: Lint
         run: uv run ruff check src tests
@@ -32,5 +40,5 @@ jobs:
 
       - name: Unit tests
         run: uv run pytest tests/ -v --ignore=tests/evaluate.py
-        env:
-          GOOGLE_API_KEY: dummy-key-for-ci
+'@
+[System.IO.File]::WriteAllText("C:\Users\Asus\Downloads\ReCallLens\.github\workflows\ci.yml", $ci)

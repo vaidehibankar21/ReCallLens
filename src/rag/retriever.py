@@ -1,4 +1,5 @@
 """Hybrid retriever: Chroma vector search + BM25 keyword search."""
+
 from functools import lru_cache
 
 from langchain_chroma import Chroma
@@ -26,7 +27,7 @@ def get_hybrid_retriever() -> EnsembleRetriever:
     raw = db.get(include=["documents", "metadatas"])
     documents = [
         Document(page_content=doc, metadata=meta or {})
-        for doc, meta in zip(raw["documents"], raw["metadatas"])
+        for doc, meta in zip(raw["documents"], raw["metadatas"], strict=False)
     ]
     bm25 = BM25Retriever.from_documents(documents)
     bm25.k = settings.retrieval_top_k

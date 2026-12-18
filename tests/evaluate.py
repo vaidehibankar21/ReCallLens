@@ -1,4 +1,5 @@
 """Golden-dataset evaluation. Run: uv run python -m tests.evaluate"""
+
 import asyncio
 import json
 import sys
@@ -15,7 +16,7 @@ settings = get_settings()
 async def run_evaluation() -> None:
     print("Starting RecallLens evaluation...")
 
-    with open(settings.golden_dataset, "r", encoding="utf-8") as f:
+    with open(settings.golden_dataset, encoding="utf-8") as f:
         cases = json.load(f)
 
     # Fresh graph without checkpointer -> each case is an independent single-turn query.

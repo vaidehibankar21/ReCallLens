@@ -4,7 +4,7 @@ env/
 __pycache__/
 *.py[cod]
 chroma_db/
-recalllens_checkpoints.db
+recalllens_checkpoints.db*
 data/*.json
 !data/golden_dataset.json
 .pytest_cache/

@@ -1,4 +1,5 @@
 """Pydantic schemas for all LLM structured outputs."""
+
 from typing import Literal
 
 from pydantic import BaseModel, Field

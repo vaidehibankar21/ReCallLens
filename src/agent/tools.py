@@ -1,4 +1,5 @@
 """LangChain tools exposed to the agent."""
+
 from functools import lru_cache
 
 from langchain_core.tools import tool

@@ -1,4 +1,5 @@
 """Terminal client for RecallLens — single, batch, and interactive modes."""
+
 import argparse
 import asyncio
 import sys
@@ -56,7 +57,7 @@ async def run_interactive(thread_id: str) -> None:
         while True:
             try:
                 msg = input("you> ").strip()
-            except (EOFError, KeyboardInterrupt):
+            except EOFError, KeyboardInterrupt:
                 print()
                 break
             if not msg or msg.lower() in ("exit", "quit", "q"):

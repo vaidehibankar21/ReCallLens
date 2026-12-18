@@ -1,4 +1,5 @@
 """Fetch CPSC recall notices and save to data/cpsc_recalls.json."""
+
 import json
 import os
 

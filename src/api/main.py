@@ -1,4 +1,5 @@
 """FastAPI backend with SSE streaming + SQLite checkpointer."""
+
 import json
 import logging
 import time
@@ -21,7 +22,12 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name
 settings = get_settings()
 
 NODE_NAMES = {
-    "parse_info", "ask_for_info", "retrieve", "grade", "rewrite_query", "judge",
+    "parse_info",
+    "ask_for_info",
+    "retrieve",
+    "grade",
+    "rewrite_query",
+    "judge",
 }
 
 
@@ -64,6 +70,7 @@ class ChatResponse(BaseModel):
 
 # Endpoints
 
+
 @app.post("/chat", response_model=ChatResponse)
 async def chat_endpoint(request: ChatRequest):
     """Non-streaming single-shot chat."""
@@ -75,7 +82,7 @@ async def chat_endpoint(request: ChatRequest):
         result = await app.state.agent.ainvoke(inputs, config=config)
     except Exception as e:
         logger.exception("agent failed")
-        raise HTTPException(status_code=500, detail=str(e))
+        raise HTTPException(status_code=500, detail=str(e)) from e
 
     final_msg = result["messages"][-1]
     content = final_msg.content if hasattr(final_msg, "content") else str(final_msg)
@@ -99,9 +106,7 @@ async def chat_stream(request: ChatRequest):
 
     async def event_generator():
         try:
-            async for event in app.state.agent.astream_events(
-                inputs, config=config, version="v2"
-            ):
+            async for event in app.state.agent.astream_events(inputs, config=config, version="v2"):
                 kind = event["event"]
                 name = event.get("name", "")
 
@@ -133,7 +138,7 @@ async def chat_stream(request: ChatRequest):
         media_type="text/event-stream",
         headers={
             "Cache-Control": "no-cache",
-            "X-Accel-Buffering": "no",   
+            "X-Accel-Buffering": "no",
             "Connection": "keep-alive",
         },
     )

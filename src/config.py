@@ -1,4 +1,5 @@
 """Centralized configuration loaded from environment / .env file."""
+
 from functools import lru_cache
 
 from dotenv import load_dotenv

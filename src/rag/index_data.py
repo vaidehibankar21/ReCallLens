@@ -1,4 +1,5 @@
 """Build the Chroma vector database from the CPSC recall JSON."""
+
 import os
 
 from langchain_chroma import Chroma
